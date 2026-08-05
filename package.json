@@ -1,0 +1,9 @@
+{
+  "name": "URA_WEB_SEARCH_APP",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "bash run.sh",
+    "start": "python main.py"
+  }
+}

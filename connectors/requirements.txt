@@ -1,0 +1,5 @@
+Flask
+Flask-Caching
+python-dotenv
+requests
+beautifulsoup4
