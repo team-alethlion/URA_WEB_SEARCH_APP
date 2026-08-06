@@ -468,7 +468,10 @@ def health():
     return jsonify({"status": "ok", "service": "ura-webapp"})
 
 
+
+application = app 
+
 if __name__ == '__main__':
     port = int(os.getenv('PORT', '5001'))
     debug_mode = os.getenv('FLASK_DEBUG', '0').lower() in {'1', 'true', 'yes'}
-    app.run(host='0.0.0.0', debug=True, port=port)
+    app.run(host='0.0.0.0', port=port, debug=debug_mode)

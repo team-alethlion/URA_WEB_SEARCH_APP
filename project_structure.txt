@@ -1,0 +1,34 @@
+📦 URA_WEB_SEARCH_APP/
+├── 📁 connectors/
+│   ├── 🐍 __init__.py (304 B)
+│   ├── 🐍 app.py (15.1 KB)
+│   ├── 🐍 base.py (1.5 KB)
+│   ├── 🐍 news.py (837 B)
+│   ├── 🐍 registry.py (2.5 KB)
+│   ├── 📄 requirements.txt (58 B)
+│   ├── 🐍 social.py (2.0 KB)
+│   ├── 🐍 web.py (2.5 KB)
+│   └── 🐍 website.py (1.8 KB)
+├── 📁 static/
+│   ├── 📁 components/
+│   │   ├── 🖼️ ura_logo.png (6.5 KB)
+│   │   └── 🖼️ URA_Tower.jpg (203.1 KB)
+│   └── 🎨 index.css (4.3 KB)
+├── 📁 templates/
+│   └── 🌐 index.html (28.1 KB)
+├── 📁 tests/
+│   └── 🐍 test_app.py (5.3 KB)
+├── 📄 .gitignore (1.9 KB)
+├── 🐍 main.py (20.1 KB)
+├── 📊 package.json (153 B)
+├── 📄 pyproject.toml (323 B)
+├── 📝 README.md (0 B)
+├── 💻 run.sh (176 B)
+├── 🔒 uv.lock (34.4 KB)
+└── 📊 vercel.json (180 B)
+
+==================================================
+📊 Project Structure Summary
+==================================================
+📁 Directories: 5
+📄 Files: 22
