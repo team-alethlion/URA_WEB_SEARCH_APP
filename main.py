@@ -7,10 +7,9 @@ from flask_caching import Cache
 from dotenv import load_dotenv, find_dotenv
 from datetime import datetime
 
-# Setup Logging for Audit Trails
+# Setup Logging for Audit Trails (Vercel compliant)
 logging.basicConfig(
     level=logging.INFO,
-    filename='ura_app.log',
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
 
