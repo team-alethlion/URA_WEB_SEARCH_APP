@@ -1,0 +1,14 @@
+<div class="p-4 h-full backdrop-blur-md bg-[rgba(22,29,49,0.85)] border border-white/10 rounded-xl">
+  <h6 class="text-blue-400 uppercase text-sm font-bold mb-3"><i class="bi bi-clock"></i> Operational Details</h6>
+  {% if has_hours %}
+  <p class="text-gray-400 text-xs mb-1">Operational Hours</p>
+  <p class="text-white text-sm leading-relaxed">{{ info.opening_hours }}</p>
+  {% endif %}
+  {% if has_description %}
+  <h6 class="text-blue-400 uppercase text-sm font-bold mt-5 mb-2"><i class="bi bi-briefcase"></i> Operational Scope</h6>
+  <p class="text-white text-sm">{{ info.description }}</p>
+  {% endif %}
+  {% if not (has_hours or has_description) %}
+  <p class="text-gray-500">No operational details were returned by the configured APIs.</p>
+  {% endif %}
+</div>

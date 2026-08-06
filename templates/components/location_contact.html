@@ -1,0 +1,18 @@
+<div class="p-4 h-full backdrop-blur-md bg-[rgba(22,29,49,0.85)] border border-white/10 rounded-xl">
+  <h6 class="text-blue-400 uppercase text-sm font-bold mb-3"><i class="bi bi-geo-alt"></i> Location & Contact</h6>
+  {% if has_address %}
+  <p class="text-gray-400 text-xs mb-1">Registered Address</p>
+  <p class="text-white mb-3">{{ info.physical_address }}</p>
+  {% endif %}
+  {% if has_phone %}
+  <p class="text-gray-400 text-xs mb-1">Phone Number</p>
+  <p class="text-white mb-3">{{ info.phone_number }}</p>
+  {% endif %}
+  {% if has_email %}
+  <p class="text-gray-400 text-xs mb-1">Email Address</p>
+  <p class="text-white mb-0">{{ info.official_email }}</p>
+  {% endif %}
+  {% if not (has_address or has_phone or has_email) %}
+  <p class="text-gray-500">No contact details were returned by the configured APIs.</p>
+  {% endif %}
+</div>

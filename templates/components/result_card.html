@@ -1,0 +1,36 @@
+{% set has_tin = info.tin and info.tin|upper != 'N/A' %}
+{% set has_url = info.url and info.url|upper != 'N/A' %}
+{% set has_industry = info.industry and info.industry|upper != 'N/A' %}
+{% set has_registration_number = info.registration_number and info.registration_number|upper != 'N/A' %}
+{% set has_jurisdiction = info.jurisdiction and info.jurisdiction|upper != 'N/A' %}
+{% set has_vat = info.compliance and info.compliance.vat and info.compliance.vat|upper not in ['UNKNOWN', 'N/A', ''] %}
+{% set has_lst = info.compliance and info.compliance.lst and info.compliance.lst|upper not in ['UNKNOWN', 'N/A', ''] %}
+{% set has_address = info.physical_address and info.physical_address|upper != 'N/A' %}
+{% set has_phone = info.phone_number and info.phone_number|upper != 'N/A' %}
+{% set has_email = info.official_email and info.official_email|upper != 'N/A' %}
+{% set has_hours = info.opening_hours and info.opening_hours|upper != 'N/A' %}
+{% set has_description = info.description and info.description|upper != 'N/A' and info.description != 'No verified description available.' %}
+{% set has_risk = info.risk and info.risk.level and info.risk.level|upper not in ['UNKNOWN', 'N/A', ''] %}
+{% set has_social = info.social_profile and (info.social_profile.platform and info.social_profile.platform|upper != 'N/A' or info.social_profile.handle and info.social_profile.handle|upper != 'N/A' or info.social_profile.follower_count and info.social_profile.follower_count|upper != 'N/A' or info.social_profile.engagement_metrics and info.social_profile.engagement_metrics|upper != 'N/A' or info.social_profile.post_captions or info.social_profile.video_url or info.social_profile.comments_count) %}
+{% set has_web_evidence = info.web_evidence and info.web_evidence|length > 0 %}
+
+<div id="resultCard" class="space-y-6 mb-8">
+  {% include 'components/evidence_header.html' %}
+  {% include 'components/core_profile.html' %}
+  {% if has_risk %}{% include 'components/risk_profile.html' %}{% endif %}
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    {% include 'components/location_contact.html' %}
+    {% include 'components/operational_details.html' %}
+  </div>
+
+  {% if has_web_evidence %}{% include 'components/web_evidence.html' %}{% endif %}
+  {% if has_social %}{% include 'components/social_media.html' %}{% endif %}
+  {% if info.news %}{% include 'components/news_feed.html' %}{% endif %}
+  {% if info.directors %}{% include 'components/directors_table.html' %}{% endif %}
+  {% if info.associated_entities %}{% include 'components/linked_entities.html' %}{% endif %}
+
+  {% include 'components/markdown_summary.html' %}
+  
+  {% include 'components/action_footer.html' %}
+</div>

@@ -1,0 +1,16 @@
+{
+  "airtel||UG": {
+    "timestamp": "2026-08-06T21:00:00.449502+00:00",
+    "results": [
+      {
+        "wikidata_id": "Q25999189",
+        "label": "Airtel Uganda",
+        "official_website": "http://www.africa.airtel.com/uganda/",
+        "logo_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Airtel%20Africa%20logo.svg",
+        "industry": "mobile phone industry",
+        "inception": "2010-01-01T00:00:00Z",
+        "headquarters": "Kampala"
+      }
+    ]
+  }
+}

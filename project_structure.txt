@@ -9,26 +9,58 @@
 │   ├── 🐍 social.py (2.0 KB)
 │   ├── 🐍 web.py (2.5 KB)
 │   └── 🐍 website.py (1.8 KB)
+├── 📁 engines/
+│   ├── 🐍 orchestrator.py (8.9 KB)
+│   ├── 🐍 raw_website_fetcher.py (7.1 KB)
+│   ├── 🐍 save_extractor_output.py (887 B)
+│   ├── 🐍 subengine_abstract.py (6.0 KB)
+│   ├── 🐍 subengine_clearbit.py (6.5 KB)
+│   ├── 🐍 subengine_gleif.py (5.3 KB)
+│   ├── 🐍 subengine_opencorporates.py (6.4 KB)
+│   ├── 🐍 subengine_website_extractor.py (14.3 KB)
+│   ├── 🐍 subengine_wikidata.py (6.1 KB)
+│   └── 🐍 test_cleaner.py (2.8 KB)
 ├── 📁 static/
 │   ├── 📁 components/
 │   │   ├── 🖼️ ura_logo.png (6.5 KB)
 │   │   └── 🖼️ URA_Tower.jpg (203.1 KB)
 │   └── 🎨 index.css (4.3 KB)
 ├── 📁 templates/
-│   └── 🌐 index.html (28.1 KB)
+│   ├── 📁 components/
+│   │   ├── 🌐 action_footer.html (641 B)
+│   │   ├── 🌐 core_profile.html (3.2 KB)
+│   │   ├── 🌐 directors_table.html (1.1 KB)
+│   │   ├── 🌐 error_message.html (328 B)
+│   │   ├── 🌐 evidence_header.html (629 B)
+│   │   ├── 🌐 header.html (556 B)
+│   │   ├── 🌐 linked_entities.html (643 B)
+│   │   ├── 🌐 loading.html (548 B)
+│   │   ├── 🌐 location_contact.html (841 B)
+│   │   ├── 🌐 mission_cards.html (1.8 KB)
+│   │   ├── 🌐 news_feed.html (1.0 KB)
+│   │   ├── 🌐 operational_details.html (768 B)
+│   │   ├── 🌐 result_card.html (2.6 KB)
+│   │   ├── 🌐 risk_profile.html (918 B)
+│   │   ├── 🌐 search_form.html (3.7 KB)
+│   │   ├── 🌐 social_media.html (1.8 KB)
+│   │   └── 🌐 web_evidence.html (866 B)
+│   ├── 🌐 base.html (6.4 KB)
+│   └── 🌐 index.html (434 B)
 ├── 📁 tests/
 │   └── 🐍 test_app.py (5.3 KB)
 ├── 📄 .gitignore (1.9 KB)
-├── 🐍 main.py (20.1 KB)
+├── 🐍 main.py (20.2 KB)
 ├── 📊 package.json (153 B)
-├── 📄 pyproject.toml (323 B)
+├── 📄 project_structure.txt (2.5 KB)
+├── 📄 pyproject.toml (299 B)
 ├── 📝 README.md (0 B)
 ├── 💻 run.sh (176 B)
-├── 🔒 uv.lock (34.4 KB)
-└── 📊 vercel.json (180 B)
+├── 🔒 uv.lock (57.5 KB)
+├── 📊 vercel.json (244 B)
+└── 📊 wikidata_cache.json (384 B)
 
 ==================================================
 📊 Project Structure Summary
 ==================================================
-📁 Directories: 5
-📄 Files: 22
+📁 Directories: 7
+📄 Files: 52

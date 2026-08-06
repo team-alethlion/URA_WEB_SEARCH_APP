@@ -1,0 +1,64 @@
+<div class="p-4 sm:p-6 border-t-4 border-blue-500 backdrop-blur-md bg-[rgba(22,29,49,0.85)] border-b border-x border-white/10 rounded-xl">
+  <div class="flex flex-col sm:flex-row justify-between items-start gap-4">
+    <div>
+      <h2 class="text-2xl font-bold text-white mb-1">{{ info.business_name }}</h2>
+      {% if has_tin %}
+      <p class="text-gray-300 mb-1">
+        <i class="bi bi-hash text-blue-400"></i> TIN: <strong class="text-white">{{ info.tin }}</strong>
+      </p>
+      {% endif %}
+      {% if has_url %}
+      <p class="text-gray-300 mb-0">
+        <i class="bi bi-globe text-cyan-400"></i> Official URL:
+        <a href="{{ info.url }}" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline">{{ info.url }}</a>
+      </p>
+      {% endif %}
+    </div>
+    <div class="text-right">
+      <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-blue-500/20 text-blue-300 mb-2">Data Confidence: {{ info.confidence }}%</span><br />
+      <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-{{ 'emerald' if info.data_source == 'openrouter' else 'amber' }}-500/20 text-{{ 'emerald' if info.data_source == 'openrouter' else 'amber' }}-300 mb-2">
+        Source: {{ info.data_source|title }}
+      </span><br />
+      <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-{{ info.compliance.status_color if info.compliance else 'gray' }}-500/20 text-{{ info.compliance.status_color if info.compliance else 'gray' }}-300">
+        Status: {{ info.compliance.registration if info.compliance else 'N/A' }}
+      </span>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
+    {% if has_industry %}
+    <div>
+      <small class="text-gray-400 uppercase text-xs block">Industry</small>
+      <span class="text-white font-semibold">{{ info.industry }}</span>
+    </div>
+    {% endif %}
+    {% if has_registration_number %}
+    <div>
+      <small class="text-gray-400 uppercase text-xs block">Registration No.</small>
+      <span class="text-white text-sm">{{ info.registration_number }}</span>
+    </div>
+    {% endif %}
+    {% if has_jurisdiction %}
+    <div>
+      <small class="text-gray-400 uppercase text-xs block">Jurisdiction</small>
+      <span class="text-white text-sm">{{ info.jurisdiction }}</span>
+    </div>
+    {% endif %}
+    {% if has_vat %}
+    <div>
+      <small class="text-gray-400 uppercase text-xs block">VAT Status</small>
+      <span class="inline-block px-2 py-0.5 text-xs rounded-full bg-{{ info.compliance.vat_color if info.compliance else 'gray' }}-500/20 text-{{ info.compliance.vat_color if info.compliance else 'gray' }}-300">
+        {{ info.compliance.vat if info.compliance else 'N/A' }}
+      </span>
+    </div>
+    {% endif %}
+    {% if has_lst %}
+    <div>
+      <small class="text-gray-400 uppercase text-xs block">Local Service Tax</small>
+      <span class="inline-block px-2 py-0.5 text-xs rounded-full bg-{{ info.compliance.lst_color if info.compliance else 'gray' }}-500/20 text-{{ info.compliance.lst_color if info.compliance else 'gray' }}-300">
+        {{ info.compliance.lst if info.compliance else 'N/A' }}
+      </span>
+    </div>
+    {% endif %}
+  </div>
+</div>

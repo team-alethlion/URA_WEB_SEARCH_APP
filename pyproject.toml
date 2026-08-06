@@ -5,6 +5,7 @@ description = "URA Web Search Application"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "beautifulsoup4>=4.15.0",
     "datetime>=6.0",
     "dotenv>=0.9.9",
     "flask>=3.1.3",

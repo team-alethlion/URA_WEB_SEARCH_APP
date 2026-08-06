@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      {% block title %}Entity Intelligence Engine | URA{% endblock %}
+    </title>
+
+    <!-- Tailwind CSS browser build (no build step required) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Bootstrap Icons (icon font only – no Bootstrap CSS/JS) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+
+    <!-- PDF export library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!-- Minimal custom CSS: keyframes & print (things Tailwind can't express) -->
+    <style type="text/tailwindcss">
+      @keyframes googleAiBorder {
+        0% {
+          border-color: #4285f4;
+          box-shadow: 0 0 20px rgba(66, 133, 244, 0.4),
+            inset 0 0 10px rgba(66, 133, 244, 0.2);
+        }
+        33% {
+          border-color: #ea4335;
+          box-shadow: 0 0 20px rgba(234, 67, 53, 0.4),
+            inset 0 0 10px rgba(234, 67, 53, 0.2);
+        }
+        66% {
+          border-color: #fbbc05;
+          box-shadow: 0 0 20px rgba(251, 188, 5, 0.4),
+            inset 0 0 10px rgba(251, 188, 5, 0.2);
+        }
+        100% {
+          border-color: #34a853;
+          box-shadow: 0 0 20px rgba(52, 168, 83, 0.4),
+            inset 0 0 10px rgba(52, 168, 83, 0.2);
+        }
+      }
+    </style>
+
+    <style>
+      /* Print styles (Tailwind has no native print support) */
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+        body {
+          background-color: #ffffff;
+          color: #000000;
+          padding: 0;
+        }
+        .print\:bg-white {
+          background-color: #ffffff !important;
+        }
+        .print\:text-black {
+          color: #000000 !important;
+        }
+        .print\:border-gray-300 {
+          border-color: #d1d5db !important;
+        }
+        .print\:backdrop-none {
+          backdrop-filter: none !important;
+          -webkit-backdrop-filter: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="font-['Segoe_UI',sans-serif] bg-[#0b0f19] text-white min-h-screen overflow-x-hidden pt-24"
+  >
+    <!-- Background image with zoom (replaces ::before pseudo-element) -->
+    <div
+      class="fixed inset-0 -z-20 scale-110 bg-[url('components/URA_Tower.jpg')] bg-cover bg-center bg-fixed"
+    ></div>
+
+    <!-- Overlay -->
+    <div class="fixed inset-0 -z-10 bg-[rgba(11,15,25,0.77)]"></div>
+
+    <!-- Top Navigation Bar -->
+    <nav
+      class="fixed top-0 inset-x-0 z-50 h-[70px] flex items-center bg-[rgba(20,25,35,0.75)] backdrop-blur-xl border-b border-white/10"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 w-full flex items-center justify-between"
+      >
+        <!-- Brand -->
+        <a href="/" class="flex items-center space-x-2">
+          <img
+            src="{{ url_for('static', filename='components/ura_logo.png') }}"
+            onerror="this.onerror=null;this.src='../static/components/ura_logo.png';"
+            alt="URA Logo"
+            class="h-8 w-8"
+          />
+          <span class="font-bold text-sm sm:text-base"
+            >Intelligence Division</span
+          >
+        </a>
+
+        <!-- Mobile menu button -->
+        <button
+          id="menu-toggle"
+          class="sm:hidden p-2 text-gray-400 hover:text-white"
+        >
+          <i class="bi bi-list text-2xl"></i>
+        </button>
+
+        <!-- Desktop links -->
+        <div id="navbarNav" class="hidden sm:flex sm:items-center sm:space-x-4">
+          <a
+            href="#"
+            class="text-white/80 hover:text-white px-3 py-2 rounded-md text-sm font-medium flex items-center gap-1"
+          >
+            <i class="bi bi-search"></i> Search
+          </a>
+          <a
+            href="#"
+            class="text-white/80 hover:text-white px-3 py-2 rounded-md text-sm font-medium flex items-center gap-1"
+          >
+            <i class="bi bi-clipboard-data"></i> Audit Logs
+          </a>
+          <a
+            href="#"
+            class="text-white/80 hover:text-white px-3 py-2 rounded-md text-sm font-medium flex items-center gap-1"
+          >
+            <i class="bi bi-person-circle"></i> Admin
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile menu (hidden by default) -->
+      <div
+        id="mobile-menu"
+        class="sm:hidden hidden absolute top-full left-0 right-0 bg-black/90 backdrop-blur-lg"
+      >
+        <a
+          href="#"
+          class="block text-white/80 hover:text-white px-4 py-2 text-sm"
+          ><i class="bi bi-search mr-1"></i> Search</a
+        >
+        <a
+          href="#"
+          class="block text-white/80 hover:text-white px-4 py-2 text-sm"
+          ><i class="bi bi-clipboard-data mr-1"></i> Audit Logs</a
+        >
+        <a
+          href="#"
+          class="block text-white/80 hover:text-white px-4 py-2 text-sm"
+          ><i class="bi bi-person-circle mr-1"></i> Admin</a
+        >
+      </div>
+    </nav>
+
+    <!-- Main content (to be filled by child templates) -->
+    <main class="max-w-7xl mx-auto px-4 pb-16">
+      {% block content %}{% endblock %}
+    </main>
+
+    <!-- Copyright Watermark -->
+    <div
+      class="fixed bottom-4 inset-x-0 text-center text-gray-400 text-sm pointer-events-none z-10 no-print"
+    >
+      © 2026 Uganda Revenue Authority. All Rights Reserved.
+    </div>
+
+    <!-- Scripts -->
+    <script>
+      // Mobile menu toggle
+      document.getElementById("menu-toggle").addEventListener("click", () => {
+        document.getElementById("mobile-menu").classList.toggle("hidden");
+      });
+
+      // PDF generation function (used by index.html)
+      function generatePDF() {
+        const element = document.getElementById("resultCard");
+        if (!element) return;
+
+        document.body.classList.add("pdf-rendering");
+
+        const opt = {
+          margin: [0.3, 0.3, 0.3, 0.3],
+          filename: "URA_Entity_Dossier.pdf",
+          image: { type: "jpeg", quality: 0.98 },
+          html2canvas: { scale: 2, backgroundColor: "#0b0f19", useCORS: true },
+          jsPDF: { unit: "in", format: "letter", orientation: "portrait" },
+        };
+
+        html2pdf()
+          .set(opt)
+          .from(element)
+          .save()
+          .then(() => {
+            document.body.classList.remove("pdf-rendering");
+          });
+      }
+    </script>
+  </body>
+</html>

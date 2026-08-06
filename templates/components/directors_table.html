@@ -1,0 +1,25 @@
+<div class="p-4 sm:p-6 backdrop-blur-md bg-[rgba(22,29,49,0.85)] border border-white/10 rounded-xl">
+  <h6 class="text-blue-400 uppercase text-sm font-bold mb-3"><i class="bi bi-people"></i> Corporate Hierarchy & Directors</h6>
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm text-left">
+      <thead class="text-gray-400 uppercase text-xs border-b border-gray-700">
+        <tr>
+          <th class="py-2 px-3">Name</th>
+          <th class="py-2 px-3">Role</th>
+          <th class="py-2 px-3">Shareholding</th>
+          <th class="py-2 px-3">Nationality</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-800">
+        {% for director in info.directors %}
+        <tr class="hover:bg-white/5 transition-colors">
+          <td class="py-2 px-3 text-white">{{ director.name }}</td>
+          <td class="py-2 px-3">{{ director.role }}</td>
+          <td class="py-2 px-3">{{ director.shareholding }}</td>
+          <td class="py-2 px-3">{{ director.nationality }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>

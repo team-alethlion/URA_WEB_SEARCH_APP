@@ -1,0 +1,18 @@
+<div class="p-4 sm:p-6 border-l-4 border-{{ info.risk.color }}-500 bg-black/40 backdrop-blur-md bg-[rgba(22,29,49,0.85)] border-r border-t border-b border-white/10 rounded-xl">
+  <div class="flex items-center mb-3">
+    <i class="bi bi-shield-exclamation text-{{ info.risk.color }}-400 text-2xl mr-2"></i>
+    <h5 class="text-lg font-bold text-white">Intelligence Risk Profile</h5>
+    <span class="ml-auto px-3 py-1 text-xs rounded-full bg-{{ info.risk.color }}-500/20 text-{{ info.risk.color }}-300">
+      {{ info.risk.level }} (Score: {{ info.risk.score }})
+    </span>
+  </div>
+  {% if info.risk.flags %}
+  <ul class="text-gray-300 text-sm list-disc pl-5 space-y-1">
+    {% for flag in info.risk.flags %}
+    <li>{{ flag }}</li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="text-emerald-400 text-sm"><i class="bi bi-check-circle-fill"></i> No immediate compliance red flags detected.</p>
+  {% endif %}
+</div>

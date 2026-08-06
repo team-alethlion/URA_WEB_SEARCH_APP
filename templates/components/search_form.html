@@ -1,0 +1,92 @@
+<!-- Search Input Card (new dropdown design) -->
+<div class="relative z-30 p-4 sm:p-6 mb-8 no-print backdrop-blur-md bg-[rgba(22,29,49,0.85)] border border-white/10 rounded-xl shadow-lg">
+  <form
+    method="POST"
+    onsubmit="document.getElementById('loading').classList.remove('hidden');
+             if(document.getElementById('resultCard')) document.getElementById('resultCard').classList.add('hidden');"
+  >
+    <div class="flex rounded-lg shadow-md">
+      <!-- Jurisdiction dropdown -->
+      <div class="relative">
+        <button
+          id="jurisdictionDropdownButton"
+          type="button"
+          class="inline-flex items-center h-full px-4 py-2.5 text-sm font-medium text-white bg-gray-900 border border-white/20 rounded-l-lg hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-amber-400/50"
+        >
+          <span id="selectedJurisdictionText">
+            {% if selected_jurisdiction == 'ug' %}Uganda{% else %}Worldwide{% endif %}
+          </span>
+          <svg class="w-4 h-4 ml-1.5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/>
+          </svg>
+        </button>
+        <div
+          id="jurisdictionDropdown"
+          class="absolute left-0 top-full mt-1 z-40 hidden w-44 bg-gray-900 border border-white/20 rounded-lg shadow-xl"
+        >
+          <ul class="p-2 text-sm font-medium text-white">
+            <li>
+              <a href="#" class="block px-3 py-2 rounded-md hover:bg-gray-700" data-value="ug">Uganda</a>
+            </li>
+            <li>
+              <a href="#" class="block px-3 py-2 rounded-md hover:bg-gray-700" data-value="">Worldwide</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <input type="hidden" name="jurisdiction" id="jurisdictionInput"
+             value="{{ 'ug' if selected_jurisdiction == 'ug' else '' }}">
+
+      <!-- Search input -->
+      <input
+        type="text"
+        name="company_name"
+        class="flex-1 bg-gray-900 text-white py-2.5 px-4 border-y border-white/20 focus:ring-0 focus:border-amber-400 outline-none placeholder:text-gray-400"
+        placeholder="Search any company name, TIN, or trade keyword (e.g. MTN Uganda)..."
+        required
+        autocomplete="off"
+      />
+
+      <!-- Search button -->
+      <button
+        type="submit"
+        class="inline-flex items-center px-6 py-2.5 text-sm font-semibold text-black bg-amber-500 hover:bg-amber-600 rounded-r-lg transition-colors focus:outline-none focus:ring-2 focus:ring-amber-400"
+      >
+        <svg class="w-4 h-4 mr-1.5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-width="2" d="m21 21-3.5-3.5M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/>
+        </svg>
+        Search
+      </button>
+    </div>
+  </form>
+</div>
+
+<script>
+  (function() {
+    const btn = document.getElementById('jurisdictionDropdownButton');
+    const menu = document.getElementById('jurisdictionDropdown');
+    const textSpan = document.getElementById('selectedJurisdictionText');
+    const hiddenInput = document.getElementById('jurisdictionInput');
+
+    btn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!btn.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.add('hidden');
+      }
+    });
+
+    menu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const value = link.getAttribute('data-value');
+        hiddenInput.value = value;
+        textSpan.textContent = link.textContent;
+        menu.classList.add('hidden');
+      });
+    });
+  })();
+</script>

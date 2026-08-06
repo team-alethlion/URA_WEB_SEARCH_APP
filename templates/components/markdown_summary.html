@@ -1,0 +1,10 @@
+{% if info.markdown_summary %}
+<div class="p-4 sm:p-6 backdrop-blur-md bg-[rgba(22,29,49,0.85)] border border-white/10 rounded-xl">
+  <h5 class="text-blue-400 text-lg font-bold mb-4">
+    <i class="bi bi-file-text mr-2"></i>More Details
+  </h5>
+  <div class="text-gray-300 text-sm whitespace-pre-wrap leading-relaxed max-h-96 overflow-y-auto">
+    {{ info.markdown_summary }}
+  </div>
+</div>
+{% endif %}

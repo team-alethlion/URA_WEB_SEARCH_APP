@@ -1,0 +1,11 @@
+<div class="p-4 sm:p-6 backdrop-blur-md bg-[rgba(22,29,49,0.85)] border border-white/10 rounded-xl">
+  <h6 class="text-blue-400 uppercase text-sm font-bold mb-3"><i class="bi bi-link-45deg"></i> Linked Entities Detected</h6>
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    {% for entity in info.associated_entities %}
+    <div class="p-3 border border-gray-700 rounded-lg bg-black/20">
+      <strong class="block text-white text-sm mb-1">{{ entity.name }}</strong>
+      <span class="inline-block px-2 py-0.5 text-xs rounded bg-gray-600 text-white opacity-80">{{ entity.link_type }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</div>
